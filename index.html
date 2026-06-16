@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FunZone</title>
+<style>
+body{font-family:Arial,sans-serif;text-align:center;margin:0;background:#f4f4f4}
+header{padding:30px;background:#222;color:white}
+section{padding:20px}
+.card{background:white;margin:15px auto;padding:20px;max-width:600px;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+button{padding:10px 16px;font-size:16px;cursor:pointer}
+#clicks{font-size:28px;font-weight:bold}
+</style>
+</head>
+<body>
+<header>
+<h1>🎉 FunZone</h1>
+<p>A simple website with enjoyable features</p>
+</header>
+
+<section>
+<div class="card">
+<h2>😂 Random Joke</h2>
+<p id="joke">Press the button!</p>
+<button onclick="newJoke()">New Joke</button>
+</div>
+
+<div class="card">
+<h2>🎲 Lucky Number</h2>
+<p id="lucky">?</p>
+<button onclick="lucky()">Generate</button>
+</div>
+
+<div class="card">
+<h2>🖱️ Click Challenge</h2>
+<p>Clicks:</p>
+<div id="clicks">0</div>
+<button onclick="countClick()">Click Me</button>
+</div>
+
+<div class="card">
+<h2>🎨 Background Changer</h2>
+<button onclick="changeBg()">Change Color</button>
+</div>
+</section>
+
+<script>
+const jokes=[
+"Why don't programmers like nature? Too many bugs.",
+"I would tell you a UDP joke, but you might not get it.",
+"Debugging: being the detective in a crime movie where you're also the murderer.",
+"Why did the computer get cold? It left its Windows open."
+];
+function newJoke(){
+ document.getElementById('joke').innerText=jokes[Math.floor(Math.random()*jokes.length)];
+}
+function lucky(){
+ document.getElementById('lucky').innerText=Math.floor(Math.random()*100)+1;
+}
+let clicks=0;
+function countClick(){
+ clicks++;
+ document.getElementById('clicks').innerText=clicks;
+}
+function changeBg(){
+ document.body.style.background='hsl('+Math.floor(Math.random()*360)+',70%,85%)';
+}
+</script>
+</body>
+</html>
